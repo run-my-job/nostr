@@ -1,10 +1,6 @@
 name: CI
 
-on:
-  push:
-    branches: [ master ]
-  pull_request:
-    branches: [ master ]
+on: push
 
 env:
   CARGO_TERM_COLOR: always
@@ -12,7 +8,7 @@ env:
 jobs:
   fmt:
     name: Format
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,29 +17,29 @@ jobs:
 
   check-crates:
     name: Check crates
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4
-    - name: Install deps
-      run: sudo apt update && sudo apt install -y libdbus-1-dev pkg-config
-    - name: Check
-      run: bash contrib/scripts/check-crates.sh "" ci
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install deps
+        run: sudo apt update && sudo apt install -y libdbus-1-dev pkg-config
+      - name: Check
+        run: bash contrib/scripts/check-crates.sh "" ci
 
   check-crates-msrv:
     name: Check crates (MSRV)
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4
-    - name: Install deps
-      run: sudo apt update && sudo apt install -y libdbus-1-dev pkg-config
-    - name: Check
-      run: bash contrib/scripts/check-crates.sh msrv ci
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install deps
+        run: sudo apt update && sudo apt install -y libdbus-1-dev pkg-config
+      - name: Check
+        run: bash contrib/scripts/check-crates.sh msrv ci
 
   check-docs:
     name: Check docs
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -52,20 +48,20 @@ jobs:
 
   build-no-std:
     name: Build no_std
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     defaults:
       run:
         working-directory: ./crates/nostr/examples/embedded
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4
-    - name: Set default toolchain
-      run: rustup default nightly
-    - name: Set profile
-      run: rustup set profile minimal
-    - name: Install just
-      run: cargo install just
-    - name: Init
-      run: sudo apt update && just init
-    - name: Build
-      run: just build
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set default toolchain
+        run: rustup default nightly
+      - name: Set profile
+        run: rustup set profile minimal
+      - name: Install just
+        run: cargo install just
+      - name: Init
+        run: sudo apt update && just init
+      - name: Build
+        run: just build
